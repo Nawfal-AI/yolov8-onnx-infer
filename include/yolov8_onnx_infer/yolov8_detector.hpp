@@ -5,7 +5,7 @@
 #include <memory>
 #include <chrono>
 
-#include <onnxruntime/core/session/onnxruntime_cxx_api.h>
+#include <onnxruntime_cxx_api.h>
 #include <opencv2/core.hpp>
 
 namespace yolov8_onnx_infer {
