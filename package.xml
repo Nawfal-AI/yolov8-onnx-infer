@@ -1,0 +1,30 @@
+<?xml version="1.0"?>
+<?xml-model href="http://download.ros.org/schema/package_format3.xsd"
+            schematypens="http://www.w3.org/2001/XMLSchema"?>
+<package format="3">
+  <name>yolov8_onnx_infer</name>
+  <version>1.0.0</version>
+  <description>
+    C++ YOLOv8 ONNX Runtime inference node for ROS 2.
+    Drop-in replacement for the Python vision_detector in forward_clear_ep,
+    designed for edge deployment on NVIDIA Jetson and similar hardware.
+  </description>
+
+  <maintainer email="nawfal1022@gmail.com">Nawfal Abdul Malick</maintainer>
+  <license>Apache-2.0</license>
+
+  <buildtool_depend>ament_cmake</buildtool_depend>
+
+  <depend>rclcpp</depend>
+  <depend>sensor_msgs</depend>
+  <depend>std_msgs</depend>
+  <depend>geometry_msgs</depend>
+  <depend>cv_bridge</depend>
+
+  <!-- OpenCV and ONNX Runtime are found via CMake find_* -->
+  <build_depend>libopencv-dev</build_depend>
+
+  <export>
+    <build_type>ament_cmake</build_type>
+  </export>
+</package>

@@ -1,0 +1,14 @@
+build/
+install/
+log/
+*.onnx
+*.pt
+*.tgz
+*.mp4
+*.avi
+*.png
+*.jpg
+.DS_Store
+__pycache__/
+*.pyc
+*.egg-info/
