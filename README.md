@@ -289,10 +289,3 @@ project's vision node.
 ## License
 
 Apache 2.0
-
-## Author
-
-Nawfal Abdul Malick
-MSc Artificial Intelligence, Universita della Svizzera italiana (USI), 2024-2026
-GitHub: https://github.com/Nawfal-AI
-LinkedIn: https://linkedin.com/in/nawfal-abdulmalick

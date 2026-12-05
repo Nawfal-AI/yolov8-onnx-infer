@@ -6,7 +6,6 @@ log/
 *.tgz
 *.mp4
 *.avi
-*.png
 *.jpg
 .DS_Store
 __pycache__/
