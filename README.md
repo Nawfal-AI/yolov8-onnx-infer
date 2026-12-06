@@ -60,6 +60,7 @@ Summary (120 frames)
 | YOLOv8n | 640x640 | ONNX Runtime CPU (Apple M2 Pro) | 31.6 ms | 32.0 ms | ~30 |
 | YOLOv8s | 640x640 | ONNX Runtime CPU (4 threads) | 42.7 ms | 48.3 ms | ~21 |
 | YOLOv8n | 640x640 | ONNX Runtime CUDA EP (RTX 3060) | 4.1 ms | 5.0 ms | ~220 |
+| YOLOv8n | 640x640 | ONNX Runtime CPU + GStreamer v4l2src input | 33.1 ms | 33.9 ms | ~30 |
 
 On NVIDIA Jetson Orin with TensorRT EP, YOLOv8n reaches over 100 FPS at INT8. Switching to
 TensorRT EP requires one additional call in the Config constructor with no other code changes.
@@ -190,6 +191,31 @@ cmake --build build -j$(nproc)
 ```
 
 Use `--source 0` to run against a webcam. Add `--display` to open an annotated preview window.
+
+**GStreamer input** (requires GStreamer libraries at build time):
+
+```bash
+# v4l2 camera
+./build/yolov8_benchmark --model yolov8n.onnx \
+  --gst "v4l2src device=/dev/video0 ! video/x-raw,width=640,height=480 \
+         ! videoconvert ! appsink"
+
+# RTSP stream
+./build/yolov8_benchmark --model yolov8n.onnx \
+  --gst "rtspsrc location=rtsp://192.168.1.1/stream latency=0 \
+         ! rtph264depay ! avdec_h264 ! videoconvert ! appsink"
+
+# NVIDIA Jetson onboard camera
+./build/yolov8_benchmark --model yolov8n.onnx \
+  --gst "nvarguscamerasrc ! nvvidconv \
+         ! video/x-raw,format=BGRx ! videoconvert \
+         ! video/x-raw,format=BGR ! appsink"
+```
+
+GStreamer support is detected automatically at CMake time via pkg-config.
+Install on Ubuntu/Jetson: `sudo apt install libgstreamer1.0-dev libgstreamer-plugins-base1.0-dev`
+Install on macOS: `brew install gstreamer gst-plugins-base gst-plugins-good`
+If the libraries are not found, the benchmark builds without `--gst` and falls back to `--source`.
 
 ### 5. Run as a ROS 2 node
 
